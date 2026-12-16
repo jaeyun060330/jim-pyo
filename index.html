@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>짐표 · 여행 준비물 체크리스트</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><a class="brand" href="#home">짐표<span>.</span></a><nav aria-label="주 메뉴"><a href="#trip">여행 설정</a><a href="#packing">체크리스트</a></nav></header>
+  <main id="home">
+    <section class="hero" aria-labelledby="title">
+      <div><p class="label">여행 준비물 체크리스트</p><h1 id="title">떠나기 전,<br>짐부터 가볍게.</h1><p>여행에 맞는 준비물을 고르고, 챙긴 물건을 하나씩 체크하세요.</p><a class="button" href="#trip">여행 준비하기 <span aria-hidden="true">↘</span></a></div>
+      <div class="tag" aria-hidden="true"><span>JIM PYO</span><strong>✈</strong><div class="barcode"></div><span>READY TO GO</span></div>
+    </section>
+    <div class="workspace">
+      <section id="trip" class="panel" aria-labelledby="trip-title">
+        <h2 id="trip-title">여행 설정</h2>
+        <p>여행 유형과 일정에 맞는 준비물을 목록에 추가해요.</p>
+        <form id="trip-form">
+          <label for="type">여행 유형</label>
+          <select id="type"><option value="domestic">국내여행</option><option value="international">해외여행</option><option value="camping">캠핑</option><option value="beach">물놀이</option></select>
+          <label for="days">여행 기간</label>
+          <select id="days"><option value="short">당일치기</option><option value="medium" selected>1~3박</option><option value="long">4박 이상</option></select>
+          <button class="button" type="submit">추천 물품 추가</button>
+        </form>
+      </section>
+      <section id="packing" class="panel" aria-labelledby="packing-title">
+        <div class="section-head"><h2 id="packing-title">체크리스트</h2><output id="count"></output></div>
+        <progress id="progress" aria-label="준비 진행률" max="1" value="0"></progress>
+        <form id="item-form">
+          <label for="item">내 물품 추가</label>
+          <div class="input-row"><input id="item" required maxlength="60" placeholder="예: 선글라스"><button class="secondary" type="submit">추가</button></div>
+        </form>
+        <p id="feedback" role="status"></p>
+        <p id="empty">여행을 설정하거나 내 물품을 추가해 목록을 시작하세요.</p>
+        <ul id="items"></ul>
+        <p id="storage-note" hidden>현재 브라우저에서 목록을 저장할 수 없어요.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
